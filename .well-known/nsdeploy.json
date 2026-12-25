@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "fieldline_agronomy",
+      "front_man": "fieldline_assistant",
+      "aliases": [
+        "fieldline_agronomy",
+        "fieldline_assistant"
+      ],
+      "url": "fieldline_agronomy"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

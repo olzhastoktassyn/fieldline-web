@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "fieldline_agronomy"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

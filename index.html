@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="FieldLine: describe a crop problem and get possible causes, a check to do in the field, and one next step.">
+    <title>FieldLine: crop problem finder</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#top">FieldLine</a>
+      <nav aria-label="Main navigation"><a href="#finder-section">Find a cause</a><a href="#notebook">Notebook</a><a href="#assistant">Ask</a><a href="#connect">For other sites</a></nav>
+    </header>
+    <main id="top">
+      <h1>What is wrong with my crop?</h1>
+      <p class="lead">Describe what you see. FieldLine lists possible causes, one check you can do in the field, and one next step.</p>
+      <p class="muted">This is not a diagnosis. The reference cards have not yet been reviewed by a field agronomist.</p>
+
+      <div class="columns">
+        <section id="finder-section" aria-labelledby="finder-heading">
+          <h2 id="finder-heading">Find a possible cause</h2>
+          <form id="finder">
+            <label for="crop">Crop</label>
+            <select id="crop"></select>
+            <label for="symptoms">What do you see?</label>
+            <textarea id="symptoms" rows="3" maxlength="300" required placeholder="Example: orange powder on the leaves"></textarea>
+            <label for="spread">How much of the field?</label>
+            <select id="spread"></select>
+            <div class="buttons">
+              <button type="submit">Find causes</button>
+              <button type="button" id="save" class="plain">Save as a note</button>
+            </div>
+            <p id="note-status" role="status"></p>
+          </form>
+        </section>
+        <section aria-labelledby="result-heading">
+          <h2 id="result-heading">Result</h2>
+          <div id="result" class="result" role="status"><p class="muted">Possible causes will appear here.</p></div>
+        </section>
+      </div>
+
+      <section id="notebook" aria-labelledby="notebook-heading">
+        <h2 id="notebook-heading">Field notebook</h2>
+        <p class="muted">Notes stay in this browser. The assistant can add one only after you confirm it.</p>
+        <p id="no-notes">No notes yet.</p>
+        <ul id="notes"></ul>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask FieldLine</h2>
+        <p>Describe the problem in your own words. The assistant uses the same reference cards as this page.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm each note before it is saved.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section id="connect" aria-labelledby="connect-heading">
+        <h2 id="connect-heading">For other agentic websites</h2>
+        <p>A farm shop, a weather site or a cooperative can call this agent from its own page. Add this site's address followed by <code>/fieldline_agronomy</code> to your agent's tools. Callers can read the reference cards. They cannot see anyone's notes.</p>
+      </section>
+    </main>
+    <footer>FieldLine is open source. Assistant runtime: nsdeploy, Apache License 2.0.</footer>
+  </body>
+</html>
