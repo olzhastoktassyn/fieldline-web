@@ -1,6 +1,7 @@
 // Registers the page's operations with the agent runtime.
 import { App } from "./script.js";
 import { findCauses, listCoverage } from "./js/shared-actions.js";
+import { Triage } from "./js/triage.js";
 
 const saveNote = {
   name: "save_note",
@@ -12,7 +13,7 @@ const saveNote = {
     additionalProperties: false,
     required: ["crop", "symptoms"],
     properties: {
-      crop: {type: "string", maxLength: 40, description: "The crop in English."},
+      crop: {type: "string", enum: Triage.crops(), description: "The crop, one of those the cards cover."},
       symptoms: {type: "string", maxLength: 300, description: "What the visitor saw."},
       spread: {type: "string", enum: App.SPREADS, description: "How much of the field is affected."},
     },
